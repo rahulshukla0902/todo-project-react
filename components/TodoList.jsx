@@ -1,6 +1,6 @@
 import TodoItem from "./TodoItem";
 
-function TodoList({ todos, onToggleTodo, onDeleteTodo }) {
+function TodoList({ todos, onToggleTodo, onDeleteTodo, onEditTodo }) {
   return (
     <div>
       {todos?.map((todo) => (
@@ -9,6 +9,7 @@ function TodoList({ todos, onToggleTodo, onDeleteTodo }) {
           key={todo.id}
           onToggleTodo={onToggleTodo}
           onDeleteTodo={onDeleteTodo}
+          onEditTodo={onEditTodo}
         />
       ))}
     </div>

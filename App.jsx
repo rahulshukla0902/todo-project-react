@@ -7,8 +7,15 @@ import useTodos from "./hooks/useTodos";
 import { useState } from "react";
 
 function App() {
-  const { todos, addTodo, toggleTodo, deleteTodo, toggleAll, clearCompleted } =
-    useTodos();
+  const {
+    todos,
+    addTodo,
+    editTodo,
+    toggleTodo,
+    deleteTodo,
+    toggleAll,
+    clearCompleted,
+  } = useTodos();
   const [currentFilter, setCurrentFilter] = useState("all");
 
   const filteredTodos = todos.filter((todo) => {
@@ -47,6 +54,7 @@ function App() {
 
           <TodoList
             todos={filteredTodos}
+            onEditTodo={editTodo}
             onToggleTodo={toggleTodo}
             onDeleteTodo={deleteTodo}
           />

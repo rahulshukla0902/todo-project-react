@@ -1,7 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const useTodos = () => {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState(() => {
+    const savedTodos = localStorage.getItem("todos");
+    return savedTodos ? JSON.parse(savedTodos) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
 
   const addTodo = (text) => {
     const newTodo = {
@@ -11,6 +18,14 @@ const useTodos = () => {
     };
 
     setTodos((prev) => [...prev, newTodo]);
+  };
+
+  const editTodo = (id, newText) => {
+    setTodos((prevTodos) =>
+      prevTodos.map((todo) =>
+        todo.id === id ? { ...todo, text: newText } : todo,
+      ),
+    );
   };
 
   const toggleTodo = (id) => {
@@ -43,6 +58,7 @@ const useTodos = () => {
   return {
     todos,
     addTodo,
+    editTodo,
     toggleTodo,
     deleteTodo,
     toggleAll,
