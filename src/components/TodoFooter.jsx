@@ -29,14 +29,13 @@ function TodoFooter({
         ))}
       </div>
 
-      {hasCompleted && (
-        <button
-          onClick={onClearCompleted}
-          className="cursor-pointer hover:underline"
-        >
-          Clear completed
-        </button>
-      )}
+      <button
+        onClick={onClearCompleted}
+        className={`${hasCompleted ? "cursor-pointer hover:underline" : "text-gray-400"}`}
+        disabled={!hasCompleted}
+      >
+        Clear completed
+      </button>
     </div>
   );
 }

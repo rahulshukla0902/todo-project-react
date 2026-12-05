@@ -70,10 +70,25 @@ function TodoItem({ todo, onToggleTodo, onDeleteTodo, onEditTodo }) {
         </p>
       )}
 
+      {/* Priority Badge */}
+      <span
+        className={`shrink-0 ml-2 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wide ${
+          todo.priority === "critical"
+            ? "bg-red-100 text-red-700"
+            : todo.priority === "high"
+              ? "bg-orange-100 text-orange-700"
+              : todo.priority === "medium"
+                ? "bg-blue-100 text-blue-700"
+                : "bg-green-100 text-green-700"
+        }`}
+      >
+        {todo.priority || "medium"}
+      </span>
+
       {!isEditing && (
         <button
           onClick={() => onDeleteTodo(todo.id)}
-          className="text-[#949494] text-3xl px-2 cursor-pointer hidden group-hover:block"
+          className="text-[#949494] text-3xl px-2 cursor-pointer invisible group-hover:block group-hover:visible"
         >
           ×
         </button>

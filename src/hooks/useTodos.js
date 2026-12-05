@@ -10,11 +10,12 @@ const useTodos = () => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
-  const addTodo = (text) => {
+  const addTodo = (text, priority) => {
     const newTodo = {
       id: Date.now(),
       text: text,
       completed: false,
+      priority: priority,
     };
 
     setTodos((prev) => [...prev, newTodo]);
